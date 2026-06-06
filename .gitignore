@@ -1,0 +1,34 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+
+# Android Studio
+*.iml
+.idea/
+*.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Kotlin/Native
+*.dSYM/
+.kotlin/
+
+# Xcode
+iosApp/iosApp.xcodeproj/xcuserdata/
+iosApp/iosApp.xcodeproj/project.xcworkspace/xcuserdata/
+iosApp/build/
+DerivedData/
+*.xcuserstate
+*.xcworkspace/
+
+# Firebase config — committed on purpose so the project builds on clone
+# (client config, not a private secret)
+
+# Misc
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,77 @@
+CREATE TABLE User (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE JournalEntry (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    date TEXT NOT NULL,
+    image_url TEXT,
+    latitude REAL,
+    longitude REAL,
+    FOREIGN KEY (user_id) REFERENCES User(id)
+);
+
+CREATE TABLE FavoriteApod (
+    date TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    explanation TEXT NOT NULL,
+    url TEXT NOT NULL,
+    hd_url TEXT,
+    media_type TEXT NOT NULL,
+    user_id INTEGER NOT NULL
+);
+
+-- User queries
+insertUser:
+INSERT INTO User (username, password_hash, created_at)
+VALUES (?, ?, ?);
+
+getUserByUsername:
+SELECT * FROM User WHERE username = ?;
+
+getUserById:
+SELECT * FROM User WHERE id = ?;
+
+deleteUser:
+DELETE FROM User WHERE id = ?;
+
+lastInsertRowId:
+SELECT last_insert_rowid();
+
+-- Journal queries
+insertJournalEntry:
+INSERT INTO JournalEntry (user_id, title, content, date, image_url, latitude, longitude)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+getJournalEntriesByUser:
+SELECT * FROM JournalEntry WHERE user_id = ? ORDER BY date DESC;
+
+getJournalEntryById:
+SELECT * FROM JournalEntry WHERE id = ?;
+
+updateJournalEntry:
+UPDATE JournalEntry SET title = ?, content = ?, image_url = ?, latitude = ?, longitude = ?
+WHERE id = ?;
+
+deleteJournalEntry:
+DELETE FROM JournalEntry WHERE id = ?;
+
+-- Favorites queries
+insertFavoriteApod:
+INSERT OR REPLACE INTO FavoriteApod (date, title, explanation, url, hd_url, media_type, user_id)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+getFavoriteApodsByUser:
+SELECT * FROM FavoriteApod WHERE user_id = ? ORDER BY date DESC;
+
+deleteFavoriteApod:
+DELETE FROM FavoriteApod WHERE date = ? AND user_id = ?;
+
+isFavoriteApod:
+SELECT COUNT(*) FROM FavoriteApod WHERE date = ? AND user_id = ?;

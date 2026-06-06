@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "318454691479",
+    "project_id": "nova-81100",
+    "storage_bucket": "nova-81100.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:318454691479:android:ae1afda3e24f9604fddbd2",
+        "android_client_info": {
+          "package_name": "com.nova.android"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADjEeOIb3oJD273zBewvFt3WyhRehZs0U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
